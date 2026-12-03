@@ -1,0 +1,46 @@
+# Secrets & credentials
+.env
+.env.*
+*secret*
+*credential*
+*.pem
+*.key
+
+# Input data, ALL image files & generated OCR outputs (must never be uploaded)
+CarData/
+outputs/
+assets/label_templates/
+tests/fixtures/ground_truth.json
+*.png
+*.gif
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+*.tiff
+*.xlsx
+*.xls
+*_checkpoint.jsonl
+*_metrics.json
+
+# Local environments, binaries & large model weights
+.venv/
+venv/
+tools/
+models/
+offline_wheels/
+*.onnx
+*.traineddata
+
+# Python build & cache artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Local brainstorming / review working scratch files
+concepts_brief.md
+design_draft.md
+*_report.md

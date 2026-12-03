@@ -1,0 +1,14 @@
+pillow>=10.0.0
+numpy>=1.26.0,<2.0.0
+xlsxwriter>=3.2.0
+psutil>=5.9.0
+pytest>=8.0.0
+rapidocr-onnxruntime>=1.3.24
+opencc-python-reimplemented>=0.1.7
+winrt-Windows.Foundation>=2.0.0
+winrt-Windows.Foundation.Collections>=2.0.0
+winrt-Windows.Globalization>=2.0.0
+winrt-Windows.Graphics.Imaging>=2.0.0
+winrt-Windows.Media.Ocr>=2.0.0
+winrt-Windows.Storage.Streams>=2.0.0
+pytesseract>=0.3.10

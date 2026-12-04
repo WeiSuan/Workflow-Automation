@@ -1,0 +1,30 @@
+data/
+logs/
+*.log
+.playwright-mcp/
+__pycache__/
+*.py[cod]
+Macro_Crawler/
+
+# Secrets and credentials
+.env
+.env.*
+*secret*
+*credential*
+*.pem
+*.key
+
+# Images and raw/output data files
+*.png
+*.gif
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+*.tiff
+*.xlsx
+*.xls
+*.csv
+*.pickle
+*.jsonl
+

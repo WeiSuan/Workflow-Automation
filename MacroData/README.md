@@ -243,7 +243,7 @@ cd C:\Users\Weihsuan\Desktop\Project_MacroData
 1. **`unified_merge.py` 出現 `FileNotFoundError: No previous 總經資料更新 workbook found`**
    - 表示 `./data/` 底下找不到「日期早於今日」的 `總經資料更新_YYYYMMDD.xlsx` 範本。請確認先前日期資料夾內已有對應檔案，或手動放置一份歷史範本工作簿後再重跑 `unified_merge.py`。
 2. **勞動部資料未包含最新月份**
-   - `mol_average_hours_scraper.py`、`mol_unemployment_scraper.py`（`ymf=11305&ymt=11505`）與 `mol_reduce_hours_scraper.py`（`ymf=11307&ymt=11507`）的 URL 含有民國年月起訖查詢參數，當實際月份超過 `ymt` 上限時，需更新對應爬蟲檔案內的查詢網址參數。
+   - 失業率、月底實施減少工時人數及工業及服務業加班工時會各自讀取勞動部統計表的 `maxym`，作為查詢截止月，不需手動更新，也不以執行日推算。最新資料月以目標欄位有數值的最晚月份為準；若落後於 `maxym`，會發出警告，沒有有效月資料時則回報失敗。
 3. **個別網站下載失敗或逾時**
    - 政府網站偶有維護、回應較慢或頁面結構微調，請先檢查 `logs/YYYYMMDD/YYYYMMDD_scrapers_runlog.json` 中的 `error` / `traceback` 訊息，確認是單一網站連線逾時還是欄位選擇器變更。
 4. **中文欄位名稱或檔名在 Windows Console 顯示亂碼**

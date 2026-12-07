@@ -1,0 +1,35 @@
+# Virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Runtime storage, vector DB & generated traces
+storage/
+traces/
+outputs/
+*.log
+
+# Secrets & credentials
+.env
+.env.*
+*secret*
+*credential*
+*.pem
+*.key
+
+# Raw input/output data & media files
+*.png
+*.gif
+*.jpg
+*.jpeg
+*.bmp
+*.webp
+*.tiff
+*.csv
+*.xlsx
+*.pdf
+*.db
+*.sqlite
+*.sqlite3

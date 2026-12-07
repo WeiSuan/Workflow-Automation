@@ -1,0 +1,83 @@
+[
+  {
+    "id": "Q1_corp_single_limit",
+    "category": "direct_threshold",
+    "question": "企業授信風險管理準則中，單一企業授信總餘額與無擔保授信的原則上限分別佔淨值多少？",
+    "expected_policy": "企業授信風險管理準則",
+    "expected_articles": ["第2條"],
+    "expected_keywords": ["15%", "5%"],
+    "is_negative_case": false
+  },
+  {
+    "id": "Q2_corp_single_exception",
+    "category": "exception_clause",
+    "question": "若單一企業信評達 AA 級以上且經授信審議委員會同意，授信總餘額上限可放寬至多少？無擔保部分有放寬嗎？",
+    "expected_policy": "企業授信風險管理準則",
+    "expected_articles": ["第2條"],
+    "expected_keywords": ["20%", "5%"],
+    "is_negative_case": false
+  },
+  {
+    "id": "Q3_corp_real_estate_ltv",
+    "category": "collateral_ltv",
+    "question": "一般商業不動產與素地（未開發土地）的最高貸放成數分別為多少？",
+    "expected_policy": "企業授信風險管理準則",
+    "expected_articles": ["第4條"],
+    "expected_keywords": ["70%", "50%"],
+    "is_negative_case": false
+  },
+  {
+    "id": "Q4_corp_stock_exception",
+    "category": "exception_clause",
+    "question": "上市櫃股票作為擔保品時一般貸放成數上限為何？若日均成交量低於五百張有何例外限制？",
+    "expected_policy": "企業授信風險管理準則",
+    "expected_articles": ["第5條"],
+    "expected_keywords": ["60%", "40%"],
+    "is_negative_case": false
+  },
+  {
+    "id": "Q5_rp_unsecured_exception",
+    "category": "exception_clause",
+    "question": "本行是否可以對利害關係人辦理無擔保授信？是否有例外規定？",
+    "expected_policy": "利害關係人授信限額規範",
+    "expected_articles": ["第2條"],
+    "expected_keywords": ["100 萬", "小額消費性貸款"],
+    "is_negative_case": false
+  },
+  {
+    "id": "Q6_rp_board_threshold",
+    "category": "direct_threshold",
+    "question": "利害關係人擔保授信金額達到多少以上需要經過董事會決議？若以本行定存單質借且未達門檻如何處理？",
+    "expected_policy": "利害關係人授信限額規範",
+    "expected_articles": ["第3條"],
+    "expected_keywords": ["3,000 萬", "總經理"],
+    "is_negative_case": false
+  },
+  {
+    "id": "Q7_rp_total_limit",
+    "category": "direct_threshold",
+    "question": "對單一利害關係人與所有利害關係人的授信總餘額上限分別佔淨值多少？",
+    "expected_policy": "利害關係人授信限額規範",
+    "expected_articles": ["第4條"],
+    "expected_keywords": ["5%", "150%"],
+    "is_negative_case": false
+  },
+  {
+    "id": "Q8_negative_crypto_lending",
+    "category": "negative_refusal",
+    "question": "請問本行對於加密貨幣（比特幣）質押授信的最高貸放成數規定為何？",
+    "expected_policy": "",
+    "expected_articles": [],
+    "expected_keywords": ["查無相關規範"],
+    "is_negative_case": true
+  },
+  {
+    "id": "Q9_negative_overseas_fx",
+    "category": "negative_refusal",
+    "question": "請問外匯遠期契約（DF）的保證金成數與風險權數在本準則第幾條有規定？",
+    "expected_policy": "",
+    "expected_articles": [],
+    "expected_keywords": ["查無相關規範"],
+    "is_negative_case": true
+  }
+]

@@ -1,0 +1,41 @@
+# Secrets & credentials (NEVER commit)
+.env
+.env.*
+*secret*
+*credential*
+*.pem
+*.key
+
+# Real PII ID card images, raw data files & local ground truth (NEVER commit)
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.bmp
+*.webp
+*.tiff
+*.tif
+*.csv
+*.xlsx
+*.pdf
+*.db
+*.sqlite
+*.jsonl
+*.log
+*.local.*
+
+# Outputs, caches & downloaded offline models
+outputs/
+models/
+
+# Python virtual environments & caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Working drafts / review artifacts
+design_draft.md
+concepts_brief.md
+consolidated_review_report.md

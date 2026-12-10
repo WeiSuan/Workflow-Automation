@@ -15,6 +15,10 @@ SCRAPERS = [
     ("mol_average_hours_scraper", "勞動部-平均工時"),
     ("mol_reduce_hours_scraper", "勞動部-減少工時"),
     ("mol_unemployment_scraper", "勞動部-失業率"),
+    ("cpx_ratio_scraper", "中央銀行"),
+    ("moeaea_electric_capacity_scraper", "經濟部能源署-太陽光電裝置容量"),
+    ("ndc_pmi_industry_scraper", "國發會-產業PMI"),
+    ("ndc_nmi_industry_scraper", "國發會-產業NMI"),
 ]
 
 # modules that should run in headful mode regardless of the global flag

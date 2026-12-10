@@ -15,7 +15,11 @@ PREPROCESSORS = [
     ("preprocess_dgbas", "行政院主計處"),
     ("preprocess_moi", "內政部"),
     ("preprocess_ee520", "經濟部(EE520)"),
-    ("preprocess_mol", "勞動部")
+    ("preprocess_mol", "勞動部"),
+    ("preprocess_cpx_ratio", "中央銀行"),
+    ("preprocess_moeaea_electric_capacity", "經濟部能源署-太陽光電裝置容量"),
+    ("preprocess_ndc_pmi_industry", "國發會-產業PMI"),
+    ("preprocess_ndc_nmi_industry", "國發會-產業NMI"),
 ]
 
 def ensure_dir(path):

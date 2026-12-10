@@ -53,25 +53,36 @@ Project_MacroData/
 ├── oerpate_macro_data.bat          # Windows 手動一鍵執行批次檔
 ├── windows_task_scheduler_guide.md # Windows 工作排程器設定教學
 ├── .gitignore                      # 排除 data/、logs/、Macro_Crawler/ 等產出與環境目錄
-├── scrapers/                       # 各部會／統計網站爬蟲模組（共 10 支）
+├── config/                         # 指標設定檔
+│   └── indicators.json             # 定義 28 項指標分類、單位、數值格式與來源對應
+├── scrapers/                       # 各部會／統計網站爬蟲模組（共 14 支）
+│   ├── cpx_ratio_scraper.py
 │   ├── dgbas_scraper.py
 │   ├── ee520_export_orders_scraper.py
 │   ├── moea_scraper.py
+│   ├── moeaea_electric_capacity_scraper.py
 │   ├── mof_scraper.py
 │   ├── moi_scraper.py
 │   ├── mol_average_hours_scraper.py
+│   ├── mol_query.py
 │   ├── mol_reduce_hours_scraper.py
 │   ├── mol_unemployment_scraper.py
 │   ├── motc_scraper.py
-│   └── ndc_index_scraper.py
-├── processors/                     # 各資料來源前處理模組（共 8 支）
+│   ├── ndc_index_scraper.py
+│   ├── ndc_nmi_industry_scraper.py
+│   └── ndc_pmi_industry_scraper.py
+├── processors/                     # 各資料來源前處理模組（共 12 支）
+│   ├── preprocess_cpx_ratio.py
 │   ├── preprocess_dgbas.py
 │   ├── preprocess_ee520.py
 │   ├── preprocess_moea.py
+│   ├── preprocess_moeaea_electric_capacity.py
 │   ├── preprocess_mof.py
 │   ├── preprocess_moi.py
 │   ├── preprocess_mol.py
 │   ├── preprocess_motc.py
+│   ├── preprocess_ndc_nmi_industry.py
+│   ├── preprocess_ndc_pmi_industry.py
 │   └── preprocess_ntc_index.py
 ├── Macro_Crawler/                  # 本地 Python 虛擬環境（不納入版控）
 ├── data/                           # 每日爬取與產出檔案 data/YYYYMMDD/（不納入版控）
@@ -178,6 +189,10 @@ cd C:\Users\Weihsuan\Desktop\Project_MacroData
 | 勞動部（平均工時） | `mol_average_hours_scraper.py` | `preprocess_mol.py` | `僱員工每人每月平均工時_*.xlsx` | `僱員工每人每月平均工時_*(修正).xlsx` |
 | 勞動部（減少工時） | `mol_reduce_hours_scraper.py` | `preprocess_mol.py` | `勞雇雙方協商減少工時概況_*.xlsx` | `勞雇雙方協商減少工時概況_*(修正).xlsx` |
 | 勞動部（失業率） | `mol_unemployment_scraper.py` | `preprocess_mol.py` | `失業率_*.xlsx` | `失業率_*(修正).xlsx` |
+| 中央銀行 | `cpx_ratio_scraper.py` | `preprocess_cpx_ratio.py` | `中央銀行五大銀行新承做放款金額與利率依期間_*.json` | `中央銀行五大銀行新承做放款金額與利率依期間_*(修正).xlsx` |
+| 經濟部能源署（太陽光電） | `moeaea_electric_capacity_scraper.py` | `preprocess_moeaea_electric_capacity.py` | `全國太陽光電發電裝置容量_*.json` | `全國太陽光電發電裝置容量_*(修正).xlsx` |
+| 國發會（產業別 PMI） | `ndc_pmi_industry_scraper.py` | `preprocess_ndc_pmi_industry.py` | `製造業採購經理人指數PMI產業別_*.json` | `製造業採購經理人指數PMI產業別_*(修正).xlsx` |
+| 國發會（產業別 NMI） | `ndc_nmi_industry_scraper.py` | `preprocess_ndc_nmi_industry.py` | `非製造業採購經理人指數NMI產業別_*.json` | `非製造業採購經理人指數NMI產業別_*(修正).xlsx` |
 
 ### 主要前處理規則摘要
 - **日期標準化**：統一轉換民國年月為西元 `YYYY-MM`（欄位名固定為 `日期`）。
@@ -188,34 +203,17 @@ cd C:\Users\Weihsuan\Desktop\Project_MacroData
 
 ---
 
-## 6. 最終整併邏輯與指標對照
+## 6. 最終整併邏輯與報表結構
 
-[`unified_merge.py`](unified_merge.py) 的運作規則如下：
-1. **資料篩選**：僅彙整 `2025-10`（含）之後的月份；員工工時僅取 `員工工時_行業別 == '工業及服務業'`；若資料含 `縣市別` 欄位，僅取 `合計`。
-2. **更新區間**：從彙整後資料找出最新月份 `latest_month`，只更新最近 4 個月份（`latest_month - 3` 至 `latest_month`），對應至工作簿中的 `YYMM` 欄位（例如 `2610` 代表 2026 年 10 月），其餘歷史欄位維持範本原值。
-3. **指標對照表**（目前啟用共 19 列；`製造業銷售量指數` 目前在程式中處於註解停用狀態）：
-
-| 指標項目 | 指標類型 | 來源檔首 (`資料來源`) | 對應欄位 (`資料名稱`) |
-| :--- | :--- | :--- | :--- |
-| 延噸公里(百萬噸公里) | - | `汽車客貨運量概況` | `汽車貨運延噸公里(百萬噸公里)` |
-| 聯結車高速公路通行輛次(萬輛) | - | `高速公路計程收費通行量` | `聯結車_高速公路通行量(萬輛)` |
-| 加油站柴油銷售量 | - | `各縣市加油站汽柴油銷售分析表` | `柴 油` |
-| 國際商港貨櫃實櫃裝卸量(個數) | - | `國際商港貨櫃裝卸量` | `實櫃_港口別總計_貨櫃類型別總計` |
-| 汽車貨運噸數(百萬公噸) | - | `汽車客貨運量概況` | `汽車貨運噸數(百萬公噸)` |
-| 機械出口值 | - | `機械貨品別出口值` | `機械出口值_(2)機械(百萬美元)` |
-| 營造工程物價指數 | - | `營造工程物價指數` | `營造工程總指數` |
-| 住宅類使照核發數 | - | `8.5-核發建築物使用執照按用途別分` | `使用執照_住宅類_住宅_宅數` |
-| 住宅類建照核發數 | - | `8.1-核發建築物建造執照按用途別分` | `建造執照_住宅類_住宅_宅數` |
-| 建物買賣移轉登記件數 | - | `4.5-辦理建物所有權登記` | `移轉登記_買賣_棟數` |
-| 批發、零售、餐飲業營業額(NTD/B) | - | `景氣指標及燈號` | `批發、零售及餐飲業營業額(十億元)` |
-| 外銷訂單(USD/M) | 總計 | `外銷訂單` | `外銷訂單_合計` |
-| 外銷訂單(USD/M) | 電子業 | `外銷訂單` | `外銷訂單_電子業` |
-| 外銷訂單(USD/M) | 非電子業 | `外銷訂單` | `外銷訂單_非電子業` |
-| 工業及服務業加班工時 | - | `僱員工每人每月平均工時` | `員工工時_加班工時` |
-| 失業率 | - | `失業率` | `失業率_總計` |
-| 勞雇雙方協商減少工時實施人數_月底 | - | `勞雇雙方協商減少工時概況` | `減少工時_實施人數_月底` |
-| 製造業採購經理人指數(PMI) | - | `製造業採購經理人指數PMI` | `製造業PMI` |
-| 非製造業採購經理人指數(NMI) | - | `非製造業經理人指數NMI` | `臺灣非製造業NMI(%)` |
+[`unified_merge.py`](unified_merge.py) 改為由 [`config/indicators.json`](config/indicators.json) 驅動（目前啟用共 **28 項指標**、分為 **6 大分類**）：
+1. **歷史銜接與回補**：自動讀取前一期 `總經資料更新_YYYYMMDD.xlsx`（相容新版 `標準長表` 與舊版 `Sheet1` 格式）保留歷史資料，並將最新 `result/` 目錄中自 `history_start_month`（預設 `2025-01`）起的所有有效月份一併回補與覆寫。
+2. **純數值與格式化**：自動清理千分位逗號字串並轉為純數值，依設定檔套用各指標專屬小數位與千分位格式；新增或修訂的儲存格會以淺黃底色標示。
+3. **多分頁輸出結構**（`data/YYYYMMDD/總經資料更新_YYYYMMDD.xlsx`）：
+   - **`最新總覽`**：一指標一列，直接顯示最新資料月、最新數值、上月數值、月變動 / MoM(%)、去年同月、年變動 / YoY(%) 與本次更新狀態（`新月份`、`新指標`、`數值修訂`、`無變動`）。
+   - **`月度寬表`**：單一表頭、無重複分隔列，月份採 `YYYY-MM` 由舊到新排列，左側凍結固定欄位並開啟篩選。
+   - **`標準長表`**：完全正規化的 `日期 / 公司別 / 分類 / 指標項目 / 細項 / 數值 / 單位 / 資料來源 / 來源欄位`，可直接匯入樞紐分析、Power BI 或 Python。
+   - **`指標與更新紀錄`**：列出每項指標的來源對應、歷史起迄月、有效月數與本次來源狀態（如 `已讀取`、`沿用歷史(本次缺檔)`），便於稽核與維護。
+4. **後續調整方式**：新增、停用、改單位、改小數位數或調整順序，直接編輯 [`config/indicators.json`](config/indicators.json) 即可，不需修改程式碼或手動調整舊 Excel 範本。
 
 ---
 
